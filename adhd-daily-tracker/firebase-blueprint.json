@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User specific settings and goals",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "dailyCalorieGoal": { "type": "number" },
+        "dailySleepGoalHours": { "type": "number" },
+        "dailyStudyGoalMinutes": { "type": "number" },
+        "notificationPreferences": { "type": "object" },
+        "aiAssistantPreferences": { "type": "string" }
+      },
+      "required": ["displayName"]
+    },
+    "GymWorkout": {
+      "title": "Gym Workout",
+      "description": "Logged workout session for gym and powerlifting",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "exerciseName": { "type": "string" },
+        "isMainLift": { "type": "boolean" },
+        "sets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "weight": { "type": "number" },
+              "reps": { "type": "number" },
+              "rpe": { "type": "number" },
+              "restTime": { "type": "number" }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      },
+      "required": ["userId", "date", "exerciseName", "sets"]
+    },
+    "MealEntry": {
+      "title": "Meal Entry",
+      "description": "Daily food intake record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "mealName": { "type": "string" },
+        "foodItems": { "type": "string" },
+        "calories": { "type": "number" }
+      },
+      "required": ["userId", "date", "mealName", "calories"]
+    },
+    "StudySession": {
+      "title": "Study Session",
+      "description": "Focus and study session records",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "durationMinutes": { "type": "number" },
+        "notes": { "type": "string" },
+        "completed": { "type": "boolean" }
+      },
+      "required": ["userId", "subject", "startTime", "durationMinutes"]
+    },
+    "Medication": {
+      "title": "Medication",
+      "description": "Medication schedule and reminders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "dosage": { "type": "string" },
+        "reminderTimes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["userId", "name", "dosage", "reminderTimes"]
+    },
+    "MedicationLog": {
+      "title": "Medication Log",
+      "description": "History of taken medications",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "medicationId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["taken", "missed"] }
+      },
+      "required": ["userId", "medicationId", "timestamp", "status"]
+    },
+    "SleepLog": {
+      "title": "Sleep Log",
+      "description": "Sleep patterns and quality",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bedtime": { "type": "string", "format": "date-time" },
+        "wakeTime": { "type": "string", "format": "date-time" },
+        "durationHours": { "type": "number" }
+      },
+      "required": ["userId", "bedtime", "wakeTime"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Conversation history with AI Assistant",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Root user document"
+    },
+    "users/{userId}/workouts/{workoutId}": {
+      "schema": "GymWorkout",
+      "description": "User's workout entries"
+    },
+    "users/{userId}/meals/{mealId}": {
+      "schema": "MealEntry",
+      "description": "User's meal entries"
+    },
+    "users/{userId}/studies/{studyId}": {
+      "schema": "StudySession",
+      "description": "User's study sessions"
+    },
+    "users/{userId}/medications/{medicationId}": {
+      "schema": "Medication",
+      "description": "User's medication list"
+    },
+    "users/{userId}/medicationLogs/{logId}": {
+      "schema": "MedicationLog",
+      "description": "History of medications taken"
+    },
+    "users/{userId}/sleepLogs/{sleepId}": {
+      "schema": "SleepLog",
+      "description": "User's sleep logs"
+    },
+    "users/{userId}/chatHistory/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "AI assistant chat messages"
+    }
+  }
+}
